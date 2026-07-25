@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c2uy1q7o5g5nu"]
+
+[ext_resource type="Script" uid="uid://0j5eilfv1wyw" path="res://scenes/piece/piece.gd" id="1_huli3"]
+[ext_resource type="Texture2D" uid="uid://bc867ic2gdwvw" path="res://assets/characters.png" id="2_i7cdl"]
+[ext_resource type="Script" uid="uid://oeyu1nrn22mj" path="res://scenes/piece/piece_movement.gd" id="3_i7cdl"]
+[ext_resource type="Curve" uid="uid://s4x713h4exq2" path="res://resources/movement_curve.tres" id="4_ajk4a"]
+[ext_resource type="Curve" uid="uid://djlemmwnx1xya" path="res://resources/tilt_curve.tres" id="5_mu34b"]
+
+[node name="Piece" type="Node2D" unique_id=1987036587]
+script = ExtResource("1_huli3")
+metadata/_custom_type_script = "uid://0j5eilfv1wyw"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1722815939]
+unique_name_in_owner = true
+position = Vector2(0, -8)
+texture = ExtResource("2_i7cdl")
+hframes = 4
+vframes = 2
+
+[node name="PieceMovement" type="AnimationPlayer" parent="." unique_id=1802832763 node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
+script = ExtResource("3_i7cdl")
+body = NodePath("..")
+movement_curve = ExtResource("4_ajk4a")
+tilt_curve = ExtResource("5_mu34b")
+movement_duration = 0.8
+metadata/_custom_type_script = "uid://oeyu1nrn22mj"

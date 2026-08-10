@@ -10,6 +10,10 @@ var possible_moves: Array[Vector2i]
 
 @onready var movement_animation: PieceMovement = %PieceMovement
 @onready var sprite: Sprite2D = %Sprite2D
+@onready var death_sound: Node = %Death
+@onready var move_sound: Node = %Move
+@onready var landing_sound: Node = %Landing
+@onready var attack_sound: Node = %Attack
 
 
 func _ready():
@@ -22,20 +26,36 @@ func _ready():
 func move_to_tile(tile: Vector2i) -> void:
 	if tile in possible_moves:
 		if not is_friendly:
-			Board.effects_layer.highlight_tiles(possible_moves,Board.effects_layer.Effect.THRETENED)
+			Board.effects_layer.highlight_tiles(
+				possible_moves,
+				Board.effects_layer.Effect.THRETENED,
+			)
+
 		sprite.frame_coords.y += 1
 		movement_animation.queue_movement(
 			Board.current_board.map_to_local(current_board_position),
 			Board.current_board.map_to_local(tile),
 		)
-		await movement_animation.movement_finished
 
 		sprite.frame_coords.y -= 1
 		if (
 			tile in Board.current_board.pieces.keys()
 			and Board.current_board.pieces[tile].is_friendly != is_friendly
 		):
-			Board.current_board.pieces[tile].get_taken()	
+			attack_sound.play()
+		else:
+			move_sound.play()
+
+		await movement_animation.movement_finished
+
+		if (
+			tile in Board.current_board.pieces.keys()
+			and Board.current_board.pieces[tile].is_friendly != is_friendly
+		):
+			Board.current_board.pieces[tile].get_taken()
+			Level.current.kill.emit()
+
+		landing_sound.play()
 		Board.current_board.pieces.erase(current_board_position)
 		current_board_position = tile
 		Board.current_board.pieces[tile] = self
@@ -51,4 +71,5 @@ func get_taken() -> void:
 	elif Board.current_board.pieces.size() == 2:
 		Level.current.end_game(Level.State.WON)
 	Board.current_board.pieces.erase(current_board_position)
-	queue_free()
+	sprite.visible = false
+	$DeathParticles.emitting = true

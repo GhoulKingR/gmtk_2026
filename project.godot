@@ -13,7 +13,8 @@ config_version=5
 config/name="gmtk_2026"
 run/main_scene="uid://b11hepplc4xnf"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/image="uid://cvwmjdrixagxm"
+config/icon="uid://boe1tt5834bja"
 
 [debug]
 
@@ -21,7 +22,7 @@ gdscript/warnings/static_called_on_instance=0
 
 [display]
 
-window/size/viewport_width=400
+window/size/viewport_width=426
 window/size/viewport_height=240
 window/stretch/mode="canvas_items"
 

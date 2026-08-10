@@ -4,6 +4,11 @@
 [ext_resource type="FontFile" uid="uid://tigroghm0sss" path="res://assets/PixelatedEleganceRegular-ovawB.ttf" id="2_4qaat"]
 [ext_resource type="Texture2D" uid="uid://fhovsch1any4" path="res://assets/Card-layout.png" id="3_4rbne"]
 [ext_resource type="Texture2D" uid="uid://diabn1shat6bd" path="res://assets/Card-layout-hover.png" id="4_0augn"]
+[ext_resource type="Script" uid="uid://mxrn4l0bnf4k" path="res://scenes/ui scenes/hover_ui_sound.gd" id="5_ci0v2"]
+[ext_resource type="AudioStream" uid="uid://dimcf8er32os" path="res://assets/Smash/Batch_1_sfx_gmtk_26/sfx_ui_gmtk26_hover_menu_1.wav" id="6_w3w8m"]
+[ext_resource type="AudioStream" uid="uid://triwmh1a53kf" path="res://assets/Smash/Batch_1_sfx_gmtk_26/sfx_ui_gmtk26_hover_menu_2.wav" id="7_bh44e"]
+[ext_resource type="AudioStream" uid="uid://cdfclyhvw8un0" path="res://assets/Smash/Batch_1_sfx_gmtk_26/sfx_ui_gmtk26_hover_menu_3.wav" id="8_xcrtt"]
+[ext_resource type="Texture2D" uid="uid://mjm880ry6b3v" path="res://assets/banner.jpeg" id="9_w3w8m"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_svp2y"]
 texture = ExtResource("3_4rbne")
@@ -33,6 +38,117 @@ texture_margin_top = 5.0
 texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w3w8m"]
+load_path = "res://.godot/imported/IMG_4699.png-faaf331b64c3e2a24e160730cc75ca57.ctex"
+
+[sub_resource type="Animation" id="Animation_w3w8m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Start:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(283.44, 23)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LevelSelect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(283, 57)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Credits:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(283, 93)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(115, 22)]
+}
+
+[sub_resource type="Animation" id="Animation_bh44e"]
+resource_name = "intro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Start:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.28717518, 1),
+"update": 0,
+"values": [Vector2(445.44, 23), Vector2(283.44, 23)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LevelSelect:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.28717518, 1),
+"update": 0,
+"values": [Vector2(445, 57), Vector2(283, 57)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Credits:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.28717518, 1),
+"update": 0,
+"values": [Vector2(445, 93), Vector2(283, 93)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.36602157, 1),
+"update": 0,
+"values": [Vector2(115, -137), Vector2(105, -9)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xcrtt"]
+_data = {
+&"RESET": SubResource("Animation_w3w8m"),
+&"intro": SubResource("Animation_bh44e")
+}
+
 [node name="MainScreen" type="Control" unique_id=182909135]
 layout_mode = 3
 anchors_preset = 15
@@ -42,6 +158,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xiyxi")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2141747537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_w3w8m")
+expand_mode = 2
+
 [node name="Start" type="Button" parent="." unique_id=1179702164]
 texture_filter = 1
 layout_mode = 1
@@ -50,10 +176,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -63.559998
-offset_top = 13.0
-offset_right = 64.44
-offset_bottom = 35.0
+offset_left = 70.44
+offset_top = -97.0
+offset_right = 198.44034
+offset_bottom = -75.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.92941177, 0.9098039, 0.80784315, 1)
@@ -72,10 +198,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = 47.0
-offset_right = 64.0
-offset_bottom = 69.0
+offset_left = 70.0
+offset_top = -63.0
+offset_right = 198.0004
+offset_bottom = -41.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.92941177, 0.9098039, 0.80784315, 1)
@@ -94,10 +220,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = 83.0
-offset_right = 64.0
-offset_bottom = 105.0
+offset_left = 70.0
+offset_top = -27.0
+offset_right = 198.0004
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.92941177, 0.9098039, 0.80784315, 1)
@@ -108,22 +234,38 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_svp2y")
 theme_override_styles/hover = SubResource("StyleBoxTexture_50uwr")
 text = "Credits"
 
-[node name="Label" type="Label" parent="." unique_id=1496148733]
+[node name="Label" type="TextureRect" parent="." unique_id=94842283]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -122.0
-offset_top = 59.0
-offset_right = 124.0
-offset_bottom = 82.0
+offset_left = -98.0
+offset_top = 22.0
+offset_right = 622.0
+offset_bottom = 512.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(0.92941177, 0.9098039, 0.80784315, 1)
-theme_override_fonts/font = ExtResource("2_4qaat")
-theme_override_font_sizes/font_size = 34
-text = "[Game title]"
-horizontal_alignment = 1
+scale = Vector2(0.3, 0.3)
+texture = SubResource("CompressedTexture2D_w3w8m")
 
+[node name="Node" type="Node" parent="." unique_id=101912238]
+script = ExtResource("5_ci0v2")
+
+[node name="SfxUiGmtk26HoverMenu1" type="AudioStreamPlayer" parent="Node" unique_id=1193979693]
+stream = ExtResource("6_w3w8m")
+
+[node name="SfxUiGmtk26HoverMenu2" type="AudioStreamPlayer" parent="Node" unique_id=1037670171]
+stream = ExtResource("7_bh44e")
+
+[node name="SfxUiGmtk26HoverMenu3" type="AudioStreamPlayer" parent="Node" unique_id=1656010269]
+stream = ExtResource("8_xcrtt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=121168960]
+libraries/ = SubResource("AnimationLibrary_xcrtt")
+autoplay = &"intro"
+
+[connection signal="mouse_entered" from="Start" to="Node" method="_on_hover"]
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="mouse_entered" from="LevelSelect" to="Node" method="_on_hover"]
 [connection signal="pressed" from="LevelSelect" to="." method="_on_level_select_pressed"]
+[connection signal="mouse_entered" from="Credits" to="Node" method="_on_hover"]
 [connection signal="pressed" from="Credits" to="." method="_on_credits_pressed"]
